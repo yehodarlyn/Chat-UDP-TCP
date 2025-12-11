@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module client</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">client</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/jonyco/Documents/proyecto_redes_RomeroJonathan/client.py">/Users/jonyco/Documents/proyecto_redes_RomeroJonathan/client.py</a></td></tr></table>
+    <p><span class="code">Módulo:&nbsp;client.py<br>
+Descripción:&nbsp;Cliente&nbsp;de&nbsp;chat&nbsp;en&nbsp;modo&nbsp;consola&nbsp;(CLI).<br>
+Permite&nbsp;la&nbsp;interacción&nbsp;con&nbsp;el&nbsp;servidor&nbsp;mediante&nbsp;comandos&nbsp;de&nbsp;texto.<br>
+Soporta&nbsp;selección&nbsp;interactiva&nbsp;de&nbsp;protocolo&nbsp;al&nbsp;inicio.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"><a href="threading.html">threading</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="client.html#ChatClient">ChatClient</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ChatClient">class <strong>ChatClient</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ChatClient">ChatClient</a>(protocol_mode)<br>
+&nbsp;<br>
+Clase&nbsp;que&nbsp;gestiona&nbsp;la&nbsp;lógica&nbsp;del&nbsp;cliente&nbsp;de&nbsp;consola.<br>
+Utiliza&nbsp;dos&nbsp;hilos:&nbsp;uno&nbsp;para&nbsp;recibir&nbsp;inputs&nbsp;del&nbsp;usuario&nbsp;y&nbsp;otro&nbsp;para&nbsp;escuchar&nbsp;al&nbsp;servidor.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="ChatClient-__init__"><strong>__init__</strong></a>(self, protocol_mode)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="ChatClient-connect"><strong>connect</strong></a>(self)</dt><dd><span class="code">Inicia&nbsp;el&nbsp;proceso&nbsp;de&nbsp;conexión&nbsp;y&nbsp;registro&nbsp;en&nbsp;el&nbsp;servidor.</span></dd></dl>
+
+<dl><dt><a name="ChatClient-display_help"><strong>display_help</strong></a>(self)</dt><dd><span class="code">Muestra&nbsp;la&nbsp;lista&nbsp;de&nbsp;comandos&nbsp;disponibles&nbsp;en&nbsp;la&nbsp;consola.</span></dd></dl>
+
+<dl><dt><a name="ChatClient-receive_messages"><strong>receive_messages</strong></a>(self)</dt><dd><span class="code">Hilo&nbsp;secundario:&nbsp;Escucha&nbsp;mensajes&nbsp;del&nbsp;servidor&nbsp;y&nbsp;los&nbsp;imprime.</span></dd></dl>
+
+<dl><dt><a name="ChatClient-send_messages"><strong>send_messages</strong></a>(self)</dt><dd><span class="code">Hilo&nbsp;principal:&nbsp;Lee&nbsp;inputs&nbsp;del&nbsp;usuario&nbsp;y&nbsp;envía&nbsp;comandos/mensajes.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>DEFAULT_PROTOCOL</strong> = 'TCP'<br>
+<strong>MSG_TYPES</strong> = {'BROADCAST': 'BROADCAST', 'DISCONNECT': 'DISC', 'ERROR': 'ERROR', 'LIST_USERS': 'LIST', 'PRIVATE': 'PRIVATE', 'REGISTER': 'REG', 'REGISTER_FAIL': 'REG_FAIL', 'REGISTER_OK': 'REG_OK', 'SERVER_MSG': 'SERVER', 'USER_LIST': 'USERS'}</td></tr></table>
+</body></html>

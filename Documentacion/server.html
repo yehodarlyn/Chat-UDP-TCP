@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module server</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">server</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/jonyco/Documents/proyecto_redes_RomeroJonathan/server.py">/Users/jonyco/Documents/proyecto_redes_RomeroJonathan/server.py</a></td></tr></table>
+    <p><span class="code">Módulo:&nbsp;server.py<br>
+Descripción:&nbsp;Lógica&nbsp;central&nbsp;del&nbsp;servidor&nbsp;de&nbsp;chat.<br>
+Gestiona&nbsp;conexiones&nbsp;múltiples&nbsp;usando&nbsp;hilos&nbsp;(Threading)&nbsp;para&nbsp;TCP&nbsp;y&nbsp;<br>
+un&nbsp;bucle&nbsp;de&nbsp;eventos&nbsp;para&nbsp;UDP.&nbsp;Controla&nbsp;el&nbsp;registro&nbsp;de&nbsp;usuarios<br>
+y&nbsp;el&nbsp;enrutamiento&nbsp;de&nbsp;mensajes&nbsp;(Broadcast/Privado).</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"><a href="threading.html">threading</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="server.html#ChatServer">ChatServer</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ChatServer">class <strong>ChatServer</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ChatServer">ChatServer</a>(protocol_mode)<br>
+&nbsp;<br>
+<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="ChatServer-__init__"><strong>__init__</strong></a>(self, protocol_mode)</dt><dd><span class="code">Clase&nbsp;principal&nbsp;del&nbsp;servidor.<br>
+Mantiene&nbsp;el&nbsp;estado&nbsp;de&nbsp;los&nbsp;clientes&nbsp;conectados&nbsp;y&nbsp;distribuye&nbsp;los&nbsp;mensajes.</span></dd></dl>
+
+<dl><dt><a name="ChatServer-broadcast"><strong>broadcast</strong></a>(self, message, exclude=None)</dt><dd><span class="code">Envía&nbsp;un&nbsp;mensaje&nbsp;a&nbsp;todos&nbsp;los&nbsp;clientes&nbsp;conectados,&nbsp;excepto&nbsp;al&nbsp;remitente.</span></dd></dl>
+
+<dl><dt><a name="ChatServer-get_user_list"><strong>get_user_list</strong></a>(self)</dt><dd><span class="code">Retorna&nbsp;una&nbsp;lista&nbsp;de&nbsp;los&nbsp;nombres&nbsp;de&nbsp;usuario&nbsp;conectados.</span></dd></dl>
+
+<dl><dt><a name="ChatServer-handle_tcp_client"><strong>handle_tcp_client</strong></a>(self, client_conn)</dt><dd><span class="code">Hilo&nbsp;dedicado&nbsp;para&nbsp;manejar&nbsp;la&nbsp;comunicación&nbsp;con&nbsp;un&nbsp;cliente&nbsp;TCP.</span></dd></dl>
+
+<dl><dt><a name="ChatServer-handle_udp"><strong>handle_udp</strong></a>(self)</dt><dd><span class="code">Bucle&nbsp;principal&nbsp;para&nbsp;manejar&nbsp;todos&nbsp;los&nbsp;mensajes&nbsp;UDP&nbsp;entrantes.</span></dd></dl>
+
+<dl><dt><a name="ChatServer-register_client"><strong>register_client</strong></a>(self, client_id, username)</dt><dd><span class="code">Registra&nbsp;un&nbsp;nuevo&nbsp;cliente&nbsp;si&nbsp;hay&nbsp;espacio&nbsp;y&nbsp;el&nbsp;nombre&nbsp;no&nbsp;está&nbsp;duplicado.<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;client_id:&nbsp;Socket&nbsp;(TCP)&nbsp;o&nbsp;Dirección&nbsp;(UDP).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;username:&nbsp;Nombre&nbsp;de&nbsp;usuario&nbsp;solicitado.</span></dd></dl>
+
+<dl><dt><a name="ChatServer-remove_client"><strong>remove_client</strong></a>(self, client_id)</dt><dd><span class="code">Elimina&nbsp;un&nbsp;cliente&nbsp;de&nbsp;la&nbsp;lista&nbsp;de&nbsp;conectados.</span></dd></dl>
+
+<dl><dt><a name="ChatServer-send_private"><strong>send_private</strong></a>(self, message, recipient)</dt><dd><span class="code">Busca&nbsp;un&nbsp;usuario&nbsp;específico&nbsp;y&nbsp;le&nbsp;envía&nbsp;un&nbsp;mensaje&nbsp;privado.</span></dd></dl>
+
+<dl><dt><a name="ChatServer-start"><strong>start</strong></a>(self)</dt><dd><span class="code">Inicia&nbsp;el&nbsp;bucle&nbsp;de&nbsp;aceptación&nbsp;de&nbsp;conexiones&nbsp;del&nbsp;servidor.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>DEFAULT_PROTOCOL</strong> = 'TCP'<br>
+<strong>MAX_CLIENTS</strong> = 5<br>
+<strong>MSG_TYPES</strong> = {'BROADCAST': 'BROADCAST', 'DISCONNECT': 'DISC', 'ERROR': 'ERROR', 'LIST_USERS': 'LIST', 'PRIVATE': 'PRIVATE', 'REGISTER': 'REG', 'REGISTER_FAIL': 'REG_FAIL', 'REGISTER_OK': 'REG_OK', 'SERVER_MSG': 'SERVER', 'USER_LIST': 'USERS'}</td></tr></table>
+</body></html>

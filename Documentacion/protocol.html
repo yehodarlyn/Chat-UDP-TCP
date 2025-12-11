@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module protocol</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">protocol</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/jonyco/Documents/proyecto_redes_RomeroJonathan/protocol.py">/Users/jonyco/Documents/proyecto_redes_RomeroJonathan/protocol.py</a></td></tr></table>
+    <p><span class="code">Módulo:&nbsp;protocol.py<br>
+Descripción:&nbsp;Capa&nbsp;de&nbsp;abstracción&nbsp;de&nbsp;red.<br>
+Implementa&nbsp;el&nbsp;Patrón&nbsp;de&nbsp;Diseño&nbsp;'Factory'&nbsp;para&nbsp;permitir&nbsp;el&nbsp;cambio&nbsp;dinámico<br>
+entre&nbsp;protocolos&nbsp;TCP&nbsp;y&nbsp;UDP&nbsp;sin&nbsp;afectar&nbsp;la&nbsp;lógica&nbsp;de&nbsp;negocio.<br>
+Maneja&nbsp;la&nbsp;serialización&nbsp;de&nbsp;mensajes&nbsp;mediante&nbsp;JSON.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="socket.html">socket</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="protocol.html#Message">Message</a>
+</dt><dt class="heading-text"><a href="protocol.html#TCPClientConnection">TCPClientConnection</a>
+</dt><dt class="heading-text"><a href="protocol.html#TCPClientSocket">TCPClientSocket</a>
+</dt><dt class="heading-text"><a href="protocol.html#TCPServerSocket">TCPServerSocket</a>
+</dt><dt class="heading-text"><a href="protocol.html#UDPClientSocket">UDPClientSocket</a>
+</dt><dt class="heading-text"><a href="protocol.html#UDPServerSocket">UDPServerSocket</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Message">class <strong>Message</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Message">Message</a>(msg_type,&nbsp;sender='',&nbsp;content='',&nbsp;recipient='')<br>
+&nbsp;<br>
+Clase&nbsp;que&nbsp;representa&nbsp;un&nbsp;mensaje&nbsp;en&nbsp;el&nbsp;sistema&nbsp;de&nbsp;chat.<br>
+Encapsula&nbsp;el&nbsp;remitente,&nbsp;contenido&nbsp;y&nbsp;timestamp,&nbsp;y&nbsp;permite<br>
+la&nbsp;serialización&nbsp;a&nbsp;JSON&nbsp;para&nbsp;el&nbsp;transporte&nbsp;por&nbsp;red.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Message-__init__"><strong>__init__</strong></a>(self, msg_type, sender='', content='', recipient='')</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Message-format_display"><strong>format_display</strong></a>(self)</dt><dd><span class="code">Formatea&nbsp;el&nbsp;mensaje&nbsp;para&nbsp;ser&nbsp;mostrado&nbsp;en&nbsp;la&nbsp;interfaz&nbsp;de&nbsp;usuario.</span></dd></dl>
+
+<dl><dt><a name="Message-to_json"><strong>to_json</strong></a>(self)</dt><dd><span class="code">Serializa&nbsp;el&nbsp;objeto&nbsp;mensaje&nbsp;a&nbsp;un&nbsp;string&nbsp;JSON.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="Message-from_json"><strong>from_json</strong></a>(json_str)</dt><dd><span class="code">Deserializa&nbsp;un&nbsp;string&nbsp;JSON&nbsp;y&nbsp;retorna&nbsp;un&nbsp;objeto&nbsp;<a href="#Message">Message</a>.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TCPClientConnection">class <strong>TCPClientConnection</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TCPClientConnection">TCPClientConnection</a>(conn,&nbsp;addr)<br>
+&nbsp;<br>
+Wrapper&nbsp;para&nbsp;manejar&nbsp;una&nbsp;conexión&nbsp;individual&nbsp;de&nbsp;cliente&nbsp;TCP.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="TCPClientConnection-__init__"><strong>__init__</strong></a>(self, conn, addr)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="TCPClientConnection-close"><strong>close</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TCPClientConnection-receive"><strong>receive</strong></a>(self)</dt><dd><span class="code">Recibe&nbsp;datos&nbsp;del&nbsp;socket&nbsp;y&nbsp;los&nbsp;convierte&nbsp;a&nbsp;objeto&nbsp;<a href="#Message">Message</a>.</span></dd></dl>
+
+<dl><dt><a name="TCPClientConnection-send"><strong>send</strong></a>(self, message)</dt><dd><span class="code">Envía&nbsp;un&nbsp;objeto&nbsp;<a href="#Message">Message</a>&nbsp;serializado.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TCPClientSocket">class <strong>TCPClientSocket</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TCPClientSocket">TCPClientSocket</a>(host='localhost',&nbsp;port=5000)<br>
+&nbsp;<br>
+Implementación&nbsp;de&nbsp;socket&nbsp;cliente&nbsp;TCP.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="TCPClientSocket-__init__"><strong>__init__</strong></a>(self, host='localhost', port=5000)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="TCPClientSocket-close"><strong>close</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TCPClientSocket-connect"><strong>connect</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TCPClientSocket-receive"><strong>receive</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="TCPClientSocket-send"><strong>send</strong></a>(self, message)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TCPServerSocket">class <strong>TCPServerSocket</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TCPServerSocket">TCPServerSocket</a>(host='localhost',&nbsp;port=5000)<br>
+&nbsp;<br>
+Implementación&nbsp;de&nbsp;socket&nbsp;servidor&nbsp;orientado&nbsp;a&nbsp;conexión&nbsp;(TCP).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="TCPServerSocket-__init__"><strong>__init__</strong></a>(self, host='localhost', port=5000)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="TCPServerSocket-accept_client"><strong>accept_client</strong></a>(self)</dt><dd><span class="code">Espera&nbsp;y&nbsp;acepta&nbsp;una&nbsp;nueva&nbsp;conexión&nbsp;entrante.</span></dd></dl>
+
+<dl><dt><a name="TCPServerSocket-close"><strong>close</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="UDPClientSocket">class <strong>UDPClientSocket</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#UDPClientSocket">UDPClientSocket</a>(host='localhost',&nbsp;port=5000)<br>
+&nbsp;<br>
+Implementación&nbsp;de&nbsp;socket&nbsp;cliente&nbsp;UDP.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="UDPClientSocket-__init__"><strong>__init__</strong></a>(self, host='localhost', port=5000)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="UDPClientSocket-close"><strong>close</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UDPClientSocket-connect"><strong>connect</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UDPClientSocket-receive"><strong>receive</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UDPClientSocket-send"><strong>send</strong></a>(self, message)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="UDPServerSocket">class <strong>UDPServerSocket</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#UDPServerSocket">UDPServerSocket</a>(host='localhost',&nbsp;port=5000)<br>
+&nbsp;<br>
+Implementación&nbsp;de&nbsp;socket&nbsp;servidor&nbsp;sin&nbsp;conexión&nbsp;(UDP).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="UDPServerSocket-__init__"><strong>__init__</strong></a>(self, host='localhost', port=5000)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="UDPServerSocket-close"><strong>close</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UDPServerSocket-receive_from"><strong>receive_from</strong></a>(self)</dt><dd><span class="code">Recibe&nbsp;datagramas&nbsp;y&nbsp;retorna&nbsp;(Mensaje,&nbsp;Dirección).</span></dd></dl>
+
+<dl><dt><a name="UDPServerSocket-send_to"><strong>send_to</strong></a>(self, message, addr)</dt><dd><span class="code">Envía&nbsp;datagrama&nbsp;a&nbsp;una&nbsp;dirección&nbsp;específica.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-create_client_socket"><strong>create_client_socket</strong></a>(protocol=None)</dt><dd><span class="code">FACTORY&nbsp;METHOD:&nbsp;Crea&nbsp;y&nbsp;retorna&nbsp;un&nbsp;socket&nbsp;cliente&nbsp;del&nbsp;tipo&nbsp;especificado.<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;protocol&nbsp;(str):&nbsp;'TCP'&nbsp;o&nbsp;'UDP'.</span></dd></dl>
+ <dl><dt><a name="-create_server_socket"><strong>create_server_socket</strong></a>(protocol=None)</dt><dd><span class="code">FACTORY&nbsp;METHOD:&nbsp;Crea&nbsp;y&nbsp;retorna&nbsp;un&nbsp;socket&nbsp;servidor&nbsp;del&nbsp;tipo&nbsp;especificado.<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;protocol&nbsp;(str):&nbsp;'TCP'&nbsp;o&nbsp;'UDP'.&nbsp;Si&nbsp;es&nbsp;None,&nbsp;usa&nbsp;el&nbsp;default&nbsp;de&nbsp;config.<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Socket&nbsp;<a href="builtins.html#object">object</a>&nbsp;(<a href="#TCPServerSocket">TCPServerSocket</a>&nbsp;o&nbsp;<a href="#UDPServerSocket">UDPServerSocket</a>)</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>BUFFER_SIZE</strong> = 4096<br>
+<strong>HOST</strong> = 'localhost'<br>
+<strong>PORT</strong> = 5000<br>
+<strong>PROTOCOL</strong> = 'TCP'</td></tr></table>
+</body></html>
